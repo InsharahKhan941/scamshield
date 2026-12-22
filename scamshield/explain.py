@@ -118,7 +118,7 @@ def _join(items, language):
 
 
 # ---------------------------------------------------------------------------
-# 2. Offline writer
+# 2. Facts about the message, given to Gemini
 # ---------------------------------------------------------------------------
 # Each line: (English, Roman Urdu, Urdu). {creds}, {amount}, {org}, {thing} are filled in.
 THING = {"sim": ("SIM", "SIM", "سم"), "connection": ("connection", "connection", "کنکشن"),
@@ -194,124 +194,6 @@ WHY = {
 WHY_PRIORITY = ["blackmail", "creds", "creds_id", "pay_bisp", "pay_job", "pay_prize", "money", "link", "new_number", "mistake", "prize", "invest", "blocked",
                 "police", "legal", "org", "secret", "easy_money", "mobile", "urgent"]
 
-STOP = {   # first bullet of advice: the thing not to do
-    "creds": ("Don't give your {creds} to anyone who contacts you like this.",
-              "Apna {creds} is tarah kisi ko bhi na dein.",
-              "اپنا {creds} اس طرح کسی کو بھی نہ دیں۔"),
-    "creds_money": ("Don't send the money, and keep your {creds} to yourself.",
-                    "Na paise bhejein aur na apna {creds} dein.",
-                    "نہ پیسے بھیجیں اور نہ اپنا {creds} دیں۔"),
-    "creds_link": ("Don't open the link, and don't enter your {creds} anywhere from this message.",
-                   "Link na kholein, aur is message ke kehne par apna {creds} kahin na likhein.",
-                   "لنک نہ کھولیں، اور اس پیغام کے کہنے پر اپنا {creds} کہیں نہ لکھیں۔"),
-    "money_link": ("Don't open the link or pay anything through it.",
-                   "Link na kholein aur us ke zariye koi paise na dein.",
-                   "لنک نہ کھولیں اور اس کے ذریعے کوئی پیسے نہ دیں۔"),
-    "money": ("Don't send any money, even if the amount looks small.",
-              "Paise bilkul na bhejein, chahe raqam choti hi kyun na lage.",
-              "پیسے بالکل نہ بھیجیں، چاہے رقم چھوٹی ہی کیوں نہ لگے۔"),
-    "link": ("Don't open the link or fill in anything on it.",
-             "Link na kholein aur us par koi maloomat na likhein.",
-             "لنک نہ کھولیں اور اس پر کوئی معلومات نہ لکھیں۔"),
-    "reply": ("Don't reply or follow the instructions until you have checked.",
-              "Jab tak tasdeeq na ho jaye, jawab na dein aur kisi baat par amal na karein.",
-              "جب تک تصدیق نہ ہو جائے، جواب نہ دیں اور کسی بات پر عمل نہ کریں۔"),
-}
-CHECK = {  # second bullet: how to check this particular story
-    "bisp": ("Check your payment with BISP yourself, through 8171 or your nearest BISP office.",
-             "Apni qist ka pata khud 8171 ya qareebi BISP office se karein.",
-             "اپنی قسط کا پتا خود 8171 یا قریبی بی آئی ایس پی دفتر سے کریں۔"),
-    "govt": ("Contact {org} yourself through its official website or office and ask if this is real.",
-             "{org} ki official website ya office se khud pooch lein ke yeh baat sach hai ya nahi.",
-             "{org} کی آفیشل ویب سائٹ یا دفتر سے خود پوچھ لیں کہ یہ بات سچ ہے یا نہیں۔"),
-    "govt_any": ("Ask the government office directly, using a number or website you find yourself.",
-                 "Mutalliqa sarkari office se khud rabta kar ke pooch lein.",
-                 "متعلقہ سرکاری دفتر سے خود رابطہ کر کے پوچھ لیں۔"),
-    "prize": ("Ask yourself if you ever entered this draw, then check on the company's official page or app.",
-              "Sochein ke kya aap ne kabhi is draw mein hissa liya tha, phir company ke official page ya app par dekhein.",
-              "سوچیں کہ کیا آپ نے کبھی اس قرعہ اندازی میں حصہ لیا تھا، پھر کمپنی کے آفیشل پیج یا ایپ پر دیکھیں۔"),
-    "bank": ("Open your bank or wallet app yourself, or call the number printed on your card.",
-             "Apni bank ya wallet app khud khol kar dekhein, ya card ke peeche likhe number par call karein.",
-             "اپنی بینک یا والٹ ایپ خود کھول کر دیکھیں، یا کارڈ کے پیچھے لکھے نمبر پر کال کریں۔"),
-    "job": ("Look up the company yourself and ask for a proper interview and a written offer.",
-            "Company ke bare mein khud maloom karein, aur interview aur likhi hui offer maangein.",
-            "کمپنی کے بارے میں خود معلوم کریں، اور انٹرویو اور تحریری پیشکش مانگیں۔"),
-    "invest": ("Before investing anywhere, check that the company is licensed by the SECP.",
-               "Kahin bhi paise lagane se pehle dekh lein ke company SECP se licensed hai ya nahi.",
-               "کہیں بھی پیسے لگانے سے پہلے دیکھ لیں کہ کمپنی SECP سے لائسنس یافتہ ہے یا نہیں۔"),
-    "sim": ("Ask your mobile network about your SIM, on its official helpline or at a franchise.",
-            "Apni SIM ke bare mein network ki official helpline ya franchise se poochein.",
-            "اپنی سم کے بارے میں نیٹ ورک کی آفیشل ہیلپ لائن یا فرنچائز سے پوچھیں۔"),
-    "parcel": ("If you are expecting a parcel, track it on the courier's own website or app.",
-               "Agar aap ka koi parcel aane wala hai to courier ki apni website ya app par track karein.",
-               "اگر آپ کا کوئی پارسل آنے والا ہے تو کوریئر کی اپنی ویب سائٹ یا ایپ پر دیکھیں۔"),
-    "bill": ("Check the bill in the company's own app, or call the helpline printed on an old bill.",
-             "Bill company ki apni app mein dekhein, ya purane bill par likhi helpline par call karein.",
-             "بل کمپنی کی اپنی ایپ میں دیکھیں، یا پرانے بل پر لکھی ہیلپ لائن پر کال کریں۔"),
-    "person": ("Call the person on the number you already have for them before you do anything.",
-               "Kuch bhi karne se pehle us shakhs ko us ke purane number par call karein.",
-               "کچھ بھی کرنے سے پہلے اس شخص کو اس کے پرانے نمبر پر کال کریں۔"),
-    "blackmail": ("Save the messages as proof and tell someone you trust; this is not your fault.",
-                  "Messages ko saboot ke taur par rakhein aur kisi bharose wale ko batayein, is mein aap ka qasoor nahi.",
-                  "پیغامات کو ثبوت کے طور پر رکھیں اور کسی بھروسے والے کو بتائیں، اس میں آپ کا قصور نہیں۔"),
-    "site": ("Open the official website or app yourself instead of going through this message.",
-             "Is message ke bajaye official website ya app khud kholein.",
-             "اس پیغام کے بجائے آفیشل ویب سائٹ یا ایپ خود کھولیں۔"),
-    "ask": ("Show it to someone you trust before you decide anything.",
-            "Koi faisla karne se pehle kisi bharose wale shakhs ko dikha lein.",
-            "کوئی فیصلہ کرنے سے پہلے کسی بھروسے والے شخص کو دکھا لیں۔"),
-}
-ALREADY = {  # third bullet: if it is too late
-    "creds": ("If you've already shared this, tell your bank or wallet service right away.",
-              "Agar aap de chuke hain to foran apne bank ya wallet service ko batayein.",
-              "اگر آپ دے چکے ہیں تو فوراً اپنے بینک یا والٹ سروس کو بتائیں۔"),
-    "money": ("If you've already paid, contact your bank or wallet service right away.",
-              "Agar paise bhej chuke hain to foran apne bank ya wallet service se rabta karein.",
-              "اگر پیسے بھیج چکے ہیں تو فوراً اپنے بینک یا والٹ سروس سے رابطہ کریں۔"),
-    "link": ("If you've already entered a password there, change it now.",
-             "Agar wahan password likh chuke hain to usay abhi badal lein.",
-             "اگر وہاں پاس ورڈ لکھ چکے ہیں تو اسے ابھی بدل لیں۔"),
-}
-SAFE_WHY = {
-    "code": ("It gives you a code and reminds you not to share it, as genuine services usually do.",
-             "Is mein code ke saath yeh bhi likha hai ke kisi ko na batayein, jaise asli services likhti hain.",
-             "اس میں کوڈ کے ساتھ یہ بھی لکھا ہے کہ کسی کو نہ بتائیں، جیسے اصلی سروسز لکھتی ہیں۔"),
-    "transaction": ("It reads like a routine alert about a payment.",
-                    "Yeh paison ke len den ka aam sa alert lagta hai.",
-                    "یہ پیسوں کے لین دین کا عام سا الرٹ لگتا ہے۔"),
-    "bill": ("It reads like an ordinary bill reminder.", "Yeh bill ki aam si yaad-dehani lagti hai.",
-             "یہ بل کی عام سی یاد دہانی لگتی ہے۔"),
-    "clean": ("It doesn't ask you for money or private details, or send you to a link.",
-              "Is mein na paise maange gaye hain, na koi zaati maloomat, aur na koi link hai.",
-              "اس میں نہ پیسے مانگے گئے ہیں، نہ کوئی ذاتی معلومات، اور نہ کوئی لنک ہے۔"),
-    "but_creds": ("It does ask for your {creds}, so be careful with it.",
-                  "Lekin is mein {creds} maanga gaya hai, is liye ehtiyat karein.",
-                  "لیکن اس میں {creds} مانگا گیا ہے، اس لیے احتیاط کریں۔"),
-    "but_money": ("It does ask for money, so make sure you know who sent it.",
-                  "Lekin is mein paise maange gaye hain, is liye pehle yaqeen kar lein ke bheja kis ne hai.",
-                  "لیکن اس میں پیسے مانگے گئے ہیں، اس لیے پہلے یقین کر لیں کہ بھیجا کس نے ہے۔"),
-    "but_link": ("It does contain a link, so check where it goes before opening it.",
-                 "Lekin is mein link hai, is liye kholne se pehle dekh lein ke kis website ka hai.",
-                 "لیکن اس میں لنک ہے، اس لیے کھولنے سے پہلے دیکھ لیں کہ کس ویب سائٹ کا ہے۔"),
-    "pattern": ("The wording is closer to everyday messages than to the scams we know.",
-                "Is ke alfaaz scam se zyada rozmarra ke messages jaise hain.",
-                "اس کے الفاظ فراڈ سے زیادہ روزمرہ کے پیغامات جیسے ہیں۔"),
-}
-SAFE_DO = {
-    "code": ("If you didn't ask for this code, ignore it, and never read it out to a caller.",
-             "Agar aap ne yeh code nahi mangwaya to ignore karein, aur call par kisi ko na batayein.",
-             "اگر آپ نے یہ کوڈ نہیں منگوایا تو نظر انداز کریں، اور کال پر کسی کو نہ بتائیں۔"),
-    "transaction": ("If you don't recognise it, check your balance in your bank or wallet app.",
-                    "Agar yeh len den aap ka nahi to apni bank ya wallet app mein balance check karein.",
-                    "اگر یہ لین دین آپ کا نہیں تو اپنی بینک یا والٹ ایپ میں بیلنس دیکھیں۔"),
-    "bill": ("Match the amount with your actual bill, and pay through an official app or bank.",
-             "Raqam apne asli bill se mila lein, aur official app ya bank se hi ada karein.",
-             "رقم اپنے اصلی بل سے ملا لیں، اور آفیشل ایپ یا بینک سے ہی ادا کریں۔"),
-    "caution": ("No automatic check is always right, so stop if you're later asked for money or a code.",
-                "Koi bhi automatic check hamesha sahi nahi hota, is liye baad mein paise ya code maange jayein to ruk jayein.",
-                "کوئی بھی خودکار جانچ ہمیشہ درست نہیں ہوتی، اس لیے بعد میں پیسے یا کوڈ مانگے جائیں تو رک جائیں۔"),
-}
-
 
 def _why_ids(f):
     on = {k: bool(f[k]) for k in ("prize", "invest", "new_number", "mistake", "link", "blocked", "blackmail", "police", "legal", "secret",
@@ -328,29 +210,6 @@ def _why_ids(f):
     return [k for k in WHY if k in keep] or ["pattern"]
 
 
-def _check_id(f, scam_type):
-    if f["blackmail"]:
-        return "blackmail"
-    if {"BISP", "Ehsaas"} & set(f["orgs"]):
-        return "bisp"
-    if f["new_number"]:
-        return "person"
-    if f["invest"]:
-        return "invest"
-    if scam_type == "Fake Govt Scheme":
-        return "govt" if f["orgs"] else "govt_any"
-    if scam_type == "Fake Prize":
-        return "prize"
-    if scam_type == "Job Scam":
-        return "job"
-    if scam_type == "Bank/Wallet Fraud":
-        return "bank"
-    for k in ("sim", "parcel", "bill"):
-        if f[k]:
-            return k
-    return "site" if f["link"] else "ask"
-
-
 def _fill(f, language):
     """Values for the {placeholders}, taken from the message itself."""
     n = list(HEADINGS).index(language)
@@ -361,37 +220,89 @@ def _fill(f, language):
             "thing": THING[f["blocked"] or "service"][n]}
 
 
+# ---------------------------------------------------------------------------
+# 3. Offline explanation (no Gemini): the keywords that were found + fixed advice per scam type
+# ---------------------------------------------------------------------------
+TYPE_ADVICE = {
+    "Fake Prize": "Real prizes never ask you to pay a fee or tax first to receive them.",
+    "Fake Govt Scheme": "BISP / Ehsaas never ask for a fee or your PIN. Check only on the official 8171 service or at a BISP office.",
+    "Bank/Wallet Fraud": "Your bank, JazzCash or Easypaisa will never ask for your OTP, PIN or CNIC by SMS or call. Call the number printed on your card or the official app.",
+    "Job Scam": "Genuine employers do not charge a registration, visa or training fee before hiring.",
+    "Phishing Link": "Do not open the link. Type the official website or open the official app yourself.",
+    "Other Scam": "If someone (even a relative on a new number) asks for money, call them back on their old number first.",
+}
+
+TYPE_ADVICE_RU = {
+    "Fake Prize": "Asli inaam ke liye pehle koi fee ya tax nahi dena parta.",
+    "Fake Govt Scheme": "BISP / Ehsaas kabhi fee ya PIN nahi maangte. Sirf 8171 ya BISP office se tasdeeq karein.",
+    "Bank/Wallet Fraud": "Bank, JazzCash ya Easypaisa kabhi SMS/call par OTP, PIN ya CNIC nahi maangte. Card ke peeche wale number par call karein.",
+    "Job Scam": "Asli naukri ke liye pehle registration ya visa fee nahi li jati.",
+    "Phishing Link": "Link na kholein. Official website ya app khud kholein.",
+    "Other Scam": "Koi bhi (rishtedar bhi, naye number se) paise maange to pehle purane number par call karke tasdeeq karein.",
+}
+
+TYPE_ADVICE_UR = {
+    "Fake Prize": "اصلی انعام کے لیے پہلے کوئی فیس یا ٹیکس ادا نہیں کرنا پڑتا۔",
+    "Fake Govt Scheme": "بی آئی ایس پی / احساس کبھی فیس یا پن نہیں مانگتے۔ صرف 8171 یا بی آئی ایس پی دفتر سے تصدیق کریں۔",
+    "Bank/Wallet Fraud": "بینک، جیز کیش یا ایزی پیسہ کبھی ایس ایم ایس یا کال پر OTP، پن یا شناختی کارڈ نمبر نہیں مانگتے۔",
+    "Job Scam": "اصلی نوکری کے لیے پہلے رجسٹریشن یا ویزا فیس نہیں لی جاتی۔",
+    "Phishing Link": "لنک نہ کھولیں۔ آفیشل ویب سائٹ یا ایپ خود کھولیں۔",
+    "Other Scam": "کوئی بھی (رشتہ دار بھی، نئے نمبر سے) پیسے مانگے تو پہلے پرانے نمبر پر کال کر کے تصدیق کریں۔",
+}
+
+SIGNAL_NAMES = {
+    "Roman Urdu": {"Urgency / pressure": "Jaldi ka dabao", "Asks for money / fee": "Paise / fee maang raha hai",
+                   "Asks for OTP / PIN / CNIC": "OTP / PIN / CNIC maang raha hai",
+                   "Prize / lottery language": "Inaam / lottery ki baat",
+                   "Threat (block, police, arrest)": "Dhamki (block, police)",
+                   "Government scheme name": "Sarkari scheme ka naam", "Contains a link": "Link diya gaya hai",
+                   "Contains a phone number": "Phone number diya gaya hai"},
+    "Urdu": {"Urgency / pressure": "جلدی کا دباؤ", "Asks for money / fee": "رقم یا فیس کا مطالبہ",
+             "Asks for OTP / PIN / CNIC": "OTP / پن / شناختی کارڈ کا مطالبہ",
+             "Prize / lottery language": "انعام / لاٹری کی بات", "Threat (block, police, arrest)": "دھمکی (بلاک، پولیس)",
+             "Government scheme name": "سرکاری اسکیم کا نام", "Contains a link": "لنک دیا گیا ہے",
+             "Contains a phone number": "فون نمبر دیا گیا ہے"},
+}
+
+OFFLINE = {     # verdict line for Safe, verdict line for Scam, no keywords found, first bullet of advice
+    "English": ("This message looks normal (scam probability {p:.0%}).\n\n"
+                "General tip: never share your OTP, PIN or CNIC with anyone.",
+                "This message looks like a SCAM ({t}, probability {p:.0%}).",
+                "The wording matches scam messages the model has seen.",
+                "Do not send money, open links or share OTP/PIN/CNIC."),
+    "Roman Urdu": ("Yeh message normal lagta hai (scam ka imkaan {p:.0%}).\n\n"
+                   "Phir bhi kabhi kisi ko OTP, PIN ya CNIC na batayein.",
+                   "Yeh message SCAM lagta hai ({t}, imkaan {p:.0%}).",
+                   "Iske alfaaz un scam messages jaise hain jo model ne seekhe hain.",
+                   "Koi paisa na bhejein, link na kholein, OTP/PIN/CNIC na batayein."),
+    "Urdu": ("یہ پیغام عام لگتا ہے (اسکیم کا امکان {p:.0%})۔\n\n"
+             "پھر بھی کبھی کسی کو OTP، PIN یا شناختی کارڈ نمبر نہ بتائیں۔",
+             "یہ پیغام فراڈ لگتا ہے ({t}، امکان {p:.0%})۔",
+             "اس کے الفاظ ان فراڈ پیغامات جیسے ہیں جو ماڈل نے سیکھے ہیں۔",
+             "کوئی رقم نہ بھیجیں، لنک نہ کھولیں، OTP/PIN/شناختی کارڈ نمبر نہ بتائیں۔"),
+}
+
+
 def explain_offline(result: dict, language: str = "English") -> str:
-    """Explanation built from what the message really says (no key or internet needed)."""
-    f = read_message(result["text"])
-    n, fill = list(HEADINGS).index(language), _fill(f, language)
+    """Short keyword explanation, used without a key or internet and for the 'Without Gemini' view."""
+    safe, scam, no_words, stop = OFFLINE[language]
+    values = {"p": result["scam_probability"], "t": result.get("scam_type")}
     if result["verdict"] == "Safe":
-        kind = "code" if f["no_share"] else next((k for k in ("transaction", "bill") if f[k]), None)
-        asks = [k for k, on in [("but_creds", f["asks_creds"]), ("but_money", f["money"] and kind != "bill"),
-                                ("but_link", f["link"])] if on]
-        clean = not (f["asks_creds"] or f["money"] or f["link"] or f["creds"])
-        why = [SAFE_WHY[k] for k in [kind or "pattern"] + (["clean"] if clean else []) + asks]
-        if f["new_number"] or "but_money" in asks:
-            do = [CHECK["person"]]
-        elif asks:
-            do = [CHECK["site"]]
-        else:
-            do = [SAFE_DO[kind]] if kind else []
-        do.append(SAFE_DO["caution"])
-    else:
-        why = [WHY[k] for k in _why_ids(f)]
-        asks = [k for k, on in [("creds", f["asks_creds"]), ("money", f["money"]), ("link", f["link"])] if on]
-        do = [STOP["_".join(asks[:2]) or "reply"]]
-        do.append(CHECK[_check_id(f, result.get("scam_type"))])
-        if asks:
-            do.append(ALREADY[asks[0]])
+        return safe.format(**values)
+    names = SIGNAL_NAMES.get(language, {})
+    why = []
+    for k, words in list(result["signals"].items())[:3]:
+        if k == "Contains a link":               # shown as code so a scam link can't be clicked
+            words = ["`" + w.replace("`", "") + "`" for w in words]
+        why.append(f"{names.get(k, k)}: {', '.join(words)}")
+    advice = {"Roman Urdu": TYPE_ADVICE_RU, "Urdu": TYPE_ADVICE_UR}.get(language, TYPE_ADVICE)
     h_why, h_do = HEADINGS[language]
-    bullets = lambda rows: "\n".join("- " + row[n].format(**fill) for row in rows)
-    return f"**{h_why}**\n{bullets(why)}\n\n**{h_do}**\n{bullets(do)}"
+    return (scam.format(**values) + f"\n\n**{h_why}**\n" + "\n".join(f"- {w}" for w in why or [no_words])
+            + f"\n\n**{h_do}**\n- {stop}\n- {advice.get(result.get('scam_type'), advice['Other Scam'])}")
 
 
 # ---------------------------------------------------------------------------
-# 3. Gemini writer
+# 4. Gemini writer
 # ---------------------------------------------------------------------------
 LANG_INSTRUCTIONS = {
     "English": "Write in simple, everyday English.",
