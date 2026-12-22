@@ -1,0 +1,65 @@
+[
+  {
+    "trained_on": "UCI (English)",
+    "tested_on": "UCI test",
+    "precision": 0.9791666666666666,
+    "recall": 0.9463087248322147,
+    "f1": 0.962457337883959
+  },
+  {
+    "trained_on": "UCI (English)",
+    "tested_on": "ScamShield test",
+    "precision": 0.56,
+    "recall": 0.25301204819277107,
+    "f1": 0.34854771784232363
+  },
+  {
+    "trained_on": "UCI (English)",
+    "tested_on": "Hard / adversarial",
+    "precision": 0.8679245283018868,
+    "recall": 0.26744186046511625,
+    "f1": 0.4088888888888889
+  },
+  {
+    "trained_on": "ScamShield (Pak)",
+    "tested_on": "UCI test",
+    "precision": 0.5051546391752577,
+    "recall": 0.3288590604026846,
+    "f1": 0.3983739837398374
+  },
+  {
+    "trained_on": "ScamShield (Pak)",
+    "tested_on": "ScamShield test",
+    "precision": 0.9634146341463414,
+    "recall": 0.9518072289156626,
+    "f1": 0.9575757575757575
+  },
+  {
+    "trained_on": "ScamShield (Pak)",
+    "tested_on": "Hard / adversarial",
+    "precision": 0.8956521739130435,
+    "recall": 0.5988372093023255,
+    "f1": 0.7177700348432056
+  },
+  {
+    "trained_on": "UCI + ScamShield",
+    "tested_on": "UCI test",
+    "precision": 0.9655172413793104,
+    "recall": 0.9395973154362416,
+    "f1": 0.9523809523809523
+  },
+  {
+    "trained_on": "UCI + ScamShield",
+    "tested_on": "ScamShield test",
+    "precision": 0.8907103825136612,
+    "recall": 0.9819277108433735,
+    "f1": 0.9340974212034384
+  },
+  {
+    "trained_on": "UCI + ScamShield",
+    "tested_on": "Hard / adversarial",
+    "precision": 0.8540145985401459,
+    "recall": 0.6802325581395349,
+    "f1": 0.7572815533980582
+  }
+]

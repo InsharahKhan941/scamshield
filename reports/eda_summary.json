@@ -1,0 +1,94 @@
+{
+  "class_balance": {
+    "Scam": 663,
+    "Safe": 595
+  },
+  "scam_types": {
+    "Fake Prize": 93,
+    "Fake Govt Scheme": 76,
+    "Bank/Wallet Fraud": 178,
+    "Job Scam": 68,
+    "Phishing Link": 100,
+    "Other Scam": 148
+  },
+  "language_by_label": {
+    "Safe": {
+      "English": 279,
+      "Roman Urdu": 158,
+      "Urdu": 92,
+      "Mixed": 66
+    },
+    "Scam": {
+      "English": 212,
+      "Roman Urdu": 202,
+      "Urdu": 120,
+      "Mixed": 129
+    }
+  },
+  "median_length_chars": {
+    "Safe": 80.0,
+    "Scam": 98.0
+  },
+  "signal_prevalence_pct": {
+    "Safe": {
+      "has_url": 2.2,
+      "has_phone": 0.2,
+      "has_money_amount": 37.3,
+      "urgency_words": 4.0,
+      "money_request_words": 19.3,
+      "credential_words": 11.1,
+      "prize_words": 0.2,
+      "threat_words": 1.8,
+      "govt_words": 4.4,
+      "do_not_share_hint": 3.2
+    },
+    "Scam": {
+      "has_url": 8.7,
+      "has_phone": 0.9,
+      "has_money_amount": 70.7,
+      "urgency_words": 25.9,
+      "money_request_words": 45.7,
+      "credential_words": 28.5,
+      "prize_words": 15.1,
+      "threat_words": 15.4,
+      "govt_words": 13.4,
+      "do_not_share_hint": 0.2
+    }
+  },
+  "top_words": {
+    "Scam": {
+      "money": 638,
+      "account": 245,
+      "fee": 142,
+      "abhi": 78,
+      "pay": 78,
+      "number": 77,
+      "otp": 67,
+      "gaya": 62,
+      "url": 58,
+      "band": 54,
+      "warna": 53,
+      "code": 52,
+      "bank": 52,
+      "jaye": 52,
+      "details": 50
+    },
+    "Safe": {
+      "money": 246,
+      "code": 163,
+      "bill": 59,
+      "been": 45,
+      "account": 45,
+      "due": 45,
+      "kal": 43,
+      "bank": 41,
+      "gaya": 41,
+      "date": 37,
+      "ready": 36,
+      "sep": 34,
+      "pay": 32,
+      "app": 31,
+      "card": 27
+    }
+  }
+}

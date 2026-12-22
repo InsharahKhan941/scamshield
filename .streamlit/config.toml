@@ -1,0 +1,31 @@
+[theme]
+base = "light"
+primaryColor = "#1E3A8A"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#F8FAFC"
+textColor = "#0F172A"
+borderColor = "#E2E8F0"
+showWidgetBorder = true
+font = "Atkinson, 'Noto Nastaliq', sans-serif"
+headingFont = "Atkinson, 'Noto Nastaliq', sans-serif"
+
+# Fonts ship with the app (static/), so it looks the same without internet.
+[[theme.fontFaces]]
+family = "Atkinson"
+url = "app/static/atkinson.woff2"
+weight = "200 800"
+
+[[theme.fontFaces]]
+family = "Noto Nastaliq"
+url = "app/static/nastaliq.woff2"
+weight = 400
+
+[client]
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = false
+enableStaticServing = true

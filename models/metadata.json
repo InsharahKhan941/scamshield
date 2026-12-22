@@ -1,0 +1,133 @@
+{
+  "binary": {
+    "model": "Ensemble (NB+LR+SVM)",
+    "threshold": 0.4,
+    "test": {
+      "accuracy": 0.9714285714285714,
+      "precision": 0.953757225433526,
+      "recall": 0.9939759036144579,
+      "f1": 0.9734513274336283,
+      "f2": 0.985663082437276,
+      "roc_auc": 0.9950675183957306,
+      "false_negatives": 1,
+      "false_positives": 8
+    },
+    "hard_test": {
+      "accuracy": 0.8125,
+      "precision": 0.8636363636363636,
+      "recall": 0.7732558139534884,
+      "f1": 0.8159509202453987,
+      "f2": 0.7897862232779097,
+      "roc_auc": 0.9054839723444374,
+      "false_negatives": 39,
+      "false_positives": 21
+    },
+    "test_at_0.5": {
+      "accuracy": 0.9746031746031746,
+      "precision": 0.9702380952380952,
+      "recall": 0.9819277108433735,
+      "f1": 0.9760479041916168,
+      "f2": 0.9795673076923077,
+      "roc_auc": 0.9950675183957306,
+      "false_negatives": 3,
+      "false_positives": 5
+    },
+    "test_by_language": {
+      "English": {
+        "n": 123,
+        "accuracy": 0.967479674796748,
+        "scam_recall": 0.98
+      },
+      "Mixed": {
+        "n": 54,
+        "accuracy": 0.9629629629629629,
+        "scam_recall": 1.0
+      },
+      "Roman Urdu": {
+        "n": 94,
+        "accuracy": 0.9787234042553191,
+        "scam_recall": 1.0
+      },
+      "Urdu": {
+        "n": 44,
+        "accuracy": 0.9772727272727273,
+        "scam_recall": 1.0
+      }
+    }
+  },
+  "type": {
+    "model": "Linear SVM",
+    "classes": [
+      "Bank/Wallet Fraud",
+      "Fake Govt Scheme",
+      "Fake Prize",
+      "Job Scam",
+      "Other Scam",
+      "Phishing Link"
+    ],
+    "test_report": {
+      "Bank/Wallet Fraud": {
+        "precision": 0.8604651162790697,
+        "recall": 0.8222222222222222,
+        "f1-score": 0.8409090909090909,
+        "support": 45.0
+      },
+      "Fake Govt Scheme": {
+        "precision": 0.8333333333333334,
+        "recall": 0.7894736842105263,
+        "f1-score": 0.8108108108108109,
+        "support": 19.0
+      },
+      "Fake Prize": {
+        "precision": 0.9090909090909091,
+        "recall": 0.8695652173913043,
+        "f1-score": 0.8888888888888888,
+        "support": 23.0
+      },
+      "Job Scam": {
+        "precision": 0.8,
+        "recall": 0.7058823529411765,
+        "f1-score": 0.75,
+        "support": 17.0
+      },
+      "Other Scam": {
+        "precision": 0.8421052631578947,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8648648648648649,
+        "support": 36.0
+      },
+      "Phishing Link": {
+        "precision": 0.6666666666666666,
+        "recall": 0.7692307692307693,
+        "f1-score": 0.7142857142857143,
+        "support": 26.0
+      },
+      "accuracy": 0.8192771084337349,
+      "macro avg": {
+        "precision": 0.8186102147546457,
+        "recall": 0.8075438558141479,
+        "f1-score": 0.8116265616265617,
+        "support": 166.0
+      },
+      "weighted avg": {
+        "precision": 0.8235691402530115,
+        "recall": 0.8192771084337349,
+        "f1-score": 0.8201645942609799,
+        "support": 166.0
+      }
+    },
+    "hard_accuracy": 0.4941860465116279,
+    "hard_f1_macro": 0.5149921605778992
+  },
+  "trained_on": {
+    "train": 1258,
+    "augmented_variants": 482,
+    "test": 315,
+    "hard_test": 320
+  },
+  "versions": {
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.4.1"
+  },
+  "trained_at": "2026-12-22 13:11"
+}

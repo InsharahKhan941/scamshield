@@ -1,0 +1,38 @@
+{
+  "pool_raw": 2373,
+  "pool_used": 1573,
+  "groups_after_near_dup_merge": 1410,
+  "hard_near_copies_removed": 0,
+  "ambiguous_templates_dropped": 0,
+  "train": 1258,
+  "test": 315,
+  "hard_test": 320,
+  "uci": 5574,
+  "train_labels": {
+    "Scam": 663,
+    "Safe": 595
+  },
+  "test_labels": {
+    "Scam": 166,
+    "Safe": 149
+  },
+  "train_scam_types": {
+    "Bank/Wallet Fraud": 178,
+    "Other Scam": 148,
+    "Phishing Link": 100,
+    "Fake Prize": 93,
+    "Fake Govt Scheme": 76,
+    "Job Scam": 68
+  },
+  "train_languages": {
+    "English": 491,
+    "Roman Urdu": 360,
+    "Urdu": 212,
+    "Mixed": 195
+  },
+  "sources_used": {
+    "muhafiz_868": 868,
+    "muhafiz_505": 504,
+    "team_phishing_1000": 201
+  }
+}

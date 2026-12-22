@@ -1,0 +1,115 @@
+{
+  "leakage": {
+    "test": {
+      "near_copies_ge_0.90": 0,
+      "median_max_similarity": 0.4418807654186199,
+      "group_overlap_with_train": 0
+    },
+    "hard": {
+      "near_copies_ge_0.90": 0,
+      "median_max_similarity": 0.30218631422538766,
+      "group_overlap_with_train": 0
+    }
+  },
+  "fit_gap": {
+    "train_f1": 0.9992464204973625,
+    "cv_f1": 0.9634054354310372,
+    "test_f1": 0.9734513274336283,
+    "hard_f1": 0.8159509202453987,
+    "train_minus_test": 0.025795093063734176
+  },
+  "fit_gap_all_models": [
+    {
+      "model": "Ensemble (NB+LR+SVM)",
+      "train_f1": 0.9979,
+      "cv_f1": 0.9634,
+      "test_f1": 0.976,
+      "hard_f1": 0.7934
+    },
+    {
+      "model": "Logistic Regression",
+      "train_f1": 1.0,
+      "cv_f1": 0.9601,
+      "test_f1": 0.9544,
+      "hard_f1": 0.7178
+    },
+    {
+      "model": "Linear SVM",
+      "train_f1": 1.0,
+      "cv_f1": 0.958,
+      "test_f1": 0.9541,
+      "hard_f1": 0.7247
+    },
+    {
+      "model": "Naive Bayes",
+      "train_f1": 0.9901,
+      "cv_f1": 0.9573,
+      "test_f1": 0.9583,
+      "hard_f1": 0.8098
+    },
+    {
+      "model": "XGBoost",
+      "train_f1": 1.0,
+      "cv_f1": 0.9316,
+      "test_f1": 0.9527,
+      "hard_f1": 0.7021
+    },
+    {
+      "model": "Random Forest",
+      "train_f1": 1.0,
+      "cv_f1": 0.9334,
+      "test_f1": 0.9235,
+      "hard_f1": 0.576
+    }
+  ],
+  "learning_curve": {
+    "sizes": [
+      150,
+      321,
+      492,
+      663,
+      834,
+      1006
+    ],
+    "train_f1": [
+      0.9973,
+      0.9988,
+      0.9985,
+      0.9989,
+      0.9986,
+      0.9977
+    ],
+    "cv_f1": [
+      0.909,
+      0.9278,
+      0.9501,
+      0.9545,
+      0.9559,
+      0.9605
+    ]
+  },
+  "unseen_source": [
+    {
+      "held_out_source": "muhafiz_505",
+      "n": 504,
+      "f1": 0.8652173913043478,
+      "scam_recall": 0.7834645669291339,
+      "safe_accuracy": 0.972
+    },
+    {
+      "held_out_source": "muhafiz_868",
+      "n": 868,
+      "f1": 0.8548387096774194,
+      "scam_recall": 0.9592760180995475,
+      "safe_accuracy": 0.704225352112676
+    },
+    {
+      "held_out_source": "team_phishing_1000",
+      "n": 201,
+      "f1": 0.9140893470790378,
+      "scam_recall": 1.0,
+      "safe_accuracy": 0.6323529411764706
+    }
+  ],
+  "shuffled_label_cv_roc_auc": 0.489242822030619
+}

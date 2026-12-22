@@ -1,0 +1,9 @@
+ScamShield - student project, BS(CS)-6B, Fall 2026.
+
+This project includes code adapted from and datasets taken from Muhafiz AI
+(https://github.com/saifkhandev/Muhafiz-AI), Copyright (c) 2026 Muhafiz AI -
+Saifullah Khan & Amaan, released under the MIT License. The full MIT licence
+text is in LICENSE_MUHAFIZ_AI.txt and must be kept with any copy of this project.
+
+The UCI SMS Spam Collection (data/raw/uci_sms_spam) is by Tiago A. Almeida and
+Jose Maria Gomez Hidalgo; see data/raw/uci_sms_spam/readme for its terms.
