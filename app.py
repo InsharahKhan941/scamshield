@@ -44,7 +44,7 @@ if _missing:
     st.stop()
 
 from scamshield import config as C
-from scamshield.explain import explain
+from scamshield.explain import explain, explain_offline
 from scamshield.ocr import local_available, ocr_local
 from scamshield.predict import analyze, analyze_batch, load_models
 from scamshield.preprocessing import has_urdu
@@ -70,6 +70,7 @@ st.markdown("""
 .verdict {color:#fff; border-radius:8px; padding:14px 20px 16px;}
 .verdict.scam {background:#991B1B;}
 .verdict.safe {background:#15803D;}
+.verdict .by {font-size:.875rem; margin-bottom:4px;}
 .verdict .row {display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin-bottom:12px;}
 .verdict .say {font-size:1.35rem; line-height:1.3; font-weight:700; letter-spacing:-.01em;}
 .verdict .pill {background:#fff; border-radius:999px; padding:2px 12px; font-size:.9rem; font-weight:600;}
@@ -166,7 +167,7 @@ def verdict_html(r):
     else:
         cls, say, pill = "safe", "This looks safe", ""
     pill = f"<span class='pill'>{html.escape(pill)}</span>" if pill else ""
-    return (f"<div class='verdict {cls}'><div class='row'><span class='say'>{say}</span>{pill}"
+    return (f"<div class='verdict {cls}'><div class='by'>Decided by our machine learning model</div><div class='row'><span class='say'>{say}</span>{pill}"
             f"<span class='pct'>{p:.0%} <small>scam probability</small></span></div>"
             f"<div class='track'><i style='width:{p:.1%}'></i></div></div>")
 
@@ -191,8 +192,19 @@ def show_explanation(r, lang, key):
         with st.spinner("Writing explanation..."):
             exp, source = explain(r, lang, api_key=key or None)
         st.session_state.exp, st.session_state.exp_key, st.session_state.exp_source = exp, exp_key, source
+    text = st.session_state.exp
+    if st.session_state.exp_source == "gemini":
+        view = st.segmented_control("Explanation by", ["Gemini", "Without Gemini"], default="Gemini",
+                                    key="exp_view", label_visibility="collapsed")
+        if view == "Without Gemini":
+            text, by = explain_offline(r, lang), "Written by the app's own rules. No AI was used."
+        else:
+            by = "Written by Gemini from our model's result. Gemini can't change the result."
+    else:
+        by = ("Gemini isn't available right now. " if key else "") + "Written by the app's own rules. No AI was used."
+    st.markdown(f"<div class='note'>{by}</div>", unsafe_allow_html=True)
     with st.container(key="explain_ur" if lang == "Urdu" else "explain"):
-        st.markdown(st.session_state.exp)
+        st.markdown(text)
 
 
 def show_result(r, lang, key):
@@ -212,7 +224,7 @@ def show_result(r, lang, key):
         show_explanation(r, lang, key)
         st.markdown("<div class='help'><div><span>PTA helpline</span><b>0800-55055</b></div>"
                     "<div><span>NCCIA cybercrime</span><b>1799</b></div></div>", unsafe_allow_html=True)
-    with st.expander("Model breakdown & risk signals", expanded=False):
+    with st.expander("What our model found", expanded=True):
         words, types = st.columns(2, gap="medium")
         with words:
             st.markdown("**Words that pushed towards scam**" + chips(r["terms_towards_scam"], "r"),
